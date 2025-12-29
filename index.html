@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPL Dev Note</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      border-radius: 10px;
+      padding: 10px;
+      border: none;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: #000;
+      font-weight: bold;
+    }
+    .note {
+      background: #1e293b;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>📓 RPL Dev Note</h1>
+
+<textarea id="note" placeholder="Tulis catatan coding..."></textarea>
+<button onclick="saveNote()">Simpan</button>
+
+<div id="list"></div>
+
+<script>
+  const list = document.getElementById("list");
+
+  function saveNote() {
+    const text = note.value;
+    if (!text) return;
+
+    const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+    notes.push(text);
+    localStorage.setItem("notes", JSON.stringify(notes));
+
+    note.value = "";
+    loadNotes();
+  }
+
+  function loadNotes() {
+    list.innerHTML = "";
+    const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+
+    notes.forEach((n, i) => {
+      const div = document.createElement("div");
+      div.className = "note";
+      div.innerHTML = `
+        ${n}
+        <br><br>
+        <button onclick="deleteNote(${i})">Hapus</button>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function deleteNote(i) {
+    const notes = JSON.parse(localStorage.getItem("notes"));
+    notes.splice(i, 1);
+    localStorage.setItem("notes", JSON.stringify(notes));
+    loadNotes();
+  }
+
+  loadNotes();
+</script>
+
+</body>
+</html>
